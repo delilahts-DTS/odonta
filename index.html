@@ -124,41 +124,6 @@ p{margin:0}
   .scroll-cue{display:none}
 }
 
-/* ================= EXTRACCIÓN (animación con scroll, tramo corto) ================= */
-.extract{position:relative;height:260vh;background:linear-gradient(180deg,var(--bg) 0,#E6F3F4 45%,var(--bg) 100%)}
-.ex-stage{position:sticky;top:0;height:100svh;width:min(1240px,100% - 48px);margin-inline:auto;display:grid;grid-template-columns:minmax(300px,.8fr) 1.2fr;column-gap:clamp(24px,4vw,64px);align-items:center;padding-top:68px;overflow:clip}
-.ex-caps{display:grid}
-.ex-cap{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .45s var(--ease),transform .45s var(--ease),visibility 0s linear .45s}
-.ex-cap.is-on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
-.ex-cap .k{font-size:14px;font-weight:600;color:var(--teal-ink);margin-bottom:14px}
-.ex-cap h2{font-size:clamp(2rem,3.6vw,3.3rem);max-width:13ch}
-.ex-cap p{color:var(--ink-2);margin-top:18px;max-width:36ch;font-size:clamp(1rem,1.15vw,1.12rem)}
-.ex-dots{display:flex;gap:6px;margin-top:28px}
-.ex-dots i{display:block;width:26px;height:4px;border-radius:4px;background:var(--line);transition:background .3s,width .3s}
-.ex-dots i.on{background:var(--petrol);width:44px}
-.ex-scene{position:relative;justify-self:center;width:min(100%,calc((100svh - 140px)*4/3));aspect-ratio:4/3;border-radius:28px;overflow:hidden;background:#EAF5F6;box-shadow:0 40px 80px -44px rgba(11,38,48,.45),0 0 0 1px rgba(11,38,48,.05)}
-.ex-scene svg{display:block;width:100%;height:100%}
-.ex-card{position:absolute;right:4%;bottom:5%;width:min(290px,58%);background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 24px 44px -22px rgba(11,38,48,.45);font-size:13.5px;line-height:1.35}
-.ex-card .row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.ex-card .row b{display:block;font-size:14px}.ex-card .row small{display:block;color:var(--ink-3);font-size:12.5px}
-.ex-card .row .tag{margin-left:auto}
-.ex-card ul{list-style:none;margin:0;padding:10px 0 0;border-top:1px solid var(--line-2);display:flex;flex-direction:column;gap:7px}
-.ex-card li{display:flex;align-items:center;gap:8px;color:var(--ink-2)}
-.ex-card li svg{width:16px;height:16px;flex:none;color:var(--teal-ink)}
-.extract.static{height:auto}
-.extract.static .ex-stage{position:relative;height:auto;padding:clamp(72px,9vw,120px) 0}
-@media (max-width:900px){
-  .extract{height:230vh}
-  .ex-stage{width:100%;padding:76px 16px 20px;grid-template-columns:minmax(0,1fr);align-content:center;row-gap:18px}
-  .ex-cap .k{display:none}
-  .ex-cap h2{font-size:clamp(1.55rem,6.6vw,2.1rem);max-width:none}
-  .ex-cap p{margin-top:8px;font-size:15px}
-  .ex-dots{margin-top:14px}
-  .ex-scene{width:100%;max-height:54svh;border-radius:20px}
-  .ex-card{font-size:11.5px;padding:10px 12px;width:min(230px,70%)}
-  .ex-card .row b{font-size:12.5px}.ex-card .row small{font-size:11px}
-}
-
 /* ================= CÓMO FUNCIONA ================= */
 /* Sección de altura normal: sin pin ni scroll-jacking. overflow-x:clip evita desbordes. */
 .story{position:relative;background:var(--bg);overflow-x:clip;padding:clamp(72px,9vw,120px) 0;transition:background .6s var(--ease)}
@@ -682,121 +647,6 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
     </div>
   </div>
   <a class="scroll-cue" href="#como-funciona">Desliza para ver cómo funciona<i></i></a>
-</section>
-
-<!-- ============ EXTRACCIÓN ============ -->
-<section class="extract" id="en-consulta" aria-label="Odonta durante una consulta">
-  <div class="ex-stage">
-    <div>
-      <div class="ex-caps">
-        <div class="ex-cap is-on"><p class="k">Un día en el consultorio</p><h2>Tú te concentras en tu paciente.</h2><p>Mientras atiendes, Odonta lleva la cuenta de todo lo demás.</p></div>
-        <div class="ex-cap"><p class="k">Extracción · pieza 36</p><h2>Cada procedimiento, paso a paso.</h2><p>La cita, la pieza tratada y las notas clínicas quedan en la ficha del paciente.</p></div>
-        <div class="ex-cap"><p class="k">Listo</p><h2>Y todo quedó registrado.</h2><p>Tratamiento completado, historial al día y el control de la próxima semana ya agendado.</p></div>
-      </div>
-      <div class="ex-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
-    </div>
-    <div class="ex-scene">
-        <svg viewBox="0 0 800 600" role="img" aria-label="Ilustración: un odontólogo extrae una muela a su paciente y Odonta registra el procedimiento.">
-          <defs>
-            <linearGradient id="exLampG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6D6" stop-opacity=".95"/><stop offset="1" stop-color="#FFF6D6" stop-opacity="0"/></linearGradient>
-            <clipPath id="exMouthClip"><ellipse cx="400" cy="300" rx="330" ry="230"/></clipPath>
-            <radialGradient id="exCav" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#8E4A50"/><stop offset="1" stop-color="#5E2A30"/></radialGradient>
-          </defs>
-          <!-- Consultorio -->
-          <g id="exScene">
-            <rect width="800" height="600" fill="#EAF5F6"/>
-            <rect x="600" y="58" width="140" height="112" rx="14" fill="#fff" opacity=".75"/>
-            <path d="M670 58v112M600 114h140" stroke="#DCEBEE" stroke-width="4"/>
-            <rect y="500" width="800" height="100" fill="#DCEDEF"/>
-            <rect x="40" y="366" width="120" height="134" rx="12" fill="#fff" stroke="#D3E3E6" stroke-width="3"/>
-            <path d="M40 410h120M40 454h120" stroke="#D3E3E6" stroke-width="3"/>
-            <rect x="60" y="346" width="80" height="12" rx="6" fill="#B9CDD3"/>
-            <path d="M640 0v40q0 30-40 40l-80 16" stroke="#4D6878" stroke-width="8" stroke-linecap="round" fill="none"/>
-            <path id="exLight" d="M455 112L535 112L330 334L206 298Z" fill="url(#exLampG)"/>
-            <ellipse cx="495" cy="104" rx="46" ry="16" fill="#0E7480"/>
-            <ellipse cx="495" cy="110" rx="30" ry="6" fill="#FFF3C4"/>
-            <ellipse cx="415" cy="516" rx="92" ry="14" fill="#C9DADF"/>
-            <rect x="392" y="440" width="46" height="74" rx="8" fill="#B9CDD3"/>
-            <path d="M222 302L420 392L600 404L688 476" stroke="#0E7480" stroke-width="52" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-            <path d="M222 302L420 392L600 404L688 476" stroke="#17A9AC" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-            <!-- Paciente -->
-            <path d="M560 384L676 452" stroke="#2F4A58" stroke-width="36" stroke-linecap="round"/>
-            <ellipse cx="700" cy="462" rx="20" ry="12" fill="#1E3440"/>
-            <path d="M300 322L560 384" stroke="#4D6878" stroke-width="58" stroke-linecap="round"/>
-            <path d="M292 300L372 330L352 374L282 346Z" fill="#BFE6F2"/>
-            <path d="M332 352q88 50 168 40" stroke="#F2C9A8" stroke-width="16" stroke-linecap="round" fill="none"/>
-            <circle cx="250" cy="286" r="40" fill="#F2C9A8"/>
-            <path d="M212 300a40 40 0 0 1 50-52q-22 14-36 52z" fill="#3B2A22"/>
-            <path d="M281 258q10 6 4 14" stroke="#D9A583" stroke-width="3" stroke-linecap="round" fill="none"/>
-            <circle id="exEyeOpen" cx="262" cy="272" r="3.6" fill="#22313A"/>
-            <path id="exEyeClosed" d="M257 273q5 4 10 0" stroke="#22313A" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="0"/>
-            <g id="exMouthOpen" opacity="0"><ellipse cx="276" cy="296" rx="9" ry="6.5" fill="#6B2B2B"/><rect x="271" y="290" width="10" height="3" rx="1.5" fill="#fff"/></g>
-            <path id="exSmile" d="M267 292q9 9 19 0" stroke="#6B2B2B" stroke-width="3" stroke-linecap="round" fill="none"/>
-            <!-- Odontólogo -->
-            <rect x="430" y="340" width="26" height="160" rx="12" fill="#0A5A63"/>
-            <rect x="462" y="340" width="26" height="160" rx="12" fill="#0A5A63"/>
-            <rect x="400" y="170" width="112" height="190" rx="46" fill="#0E7480"/>
-            <path d="M488 200q32 70 12 120" stroke="#0A5A63" stroke-width="22" stroke-linecap="round" fill="none"/>
-            <circle cx="500" cy="322" r="11" fill="#9ED8EA"/>
-            <circle cx="458" cy="126" r="34" fill="#E0A98A"/>
-            <path d="M424 118a34 34 0 0 1 68 0z" fill="#17A9AC"/>
-            <circle cx="441" cy="124" r="3" fill="#22313A"/><circle cx="459" cy="124" r="3" fill="#22313A"/>
-            <rect x="420" y="131" width="52" height="26" rx="11" fill="#CFEFF6"/>
-            <path d="M472 138l18-6M472 150l18 4" stroke="#CFEFF6" stroke-width="3" stroke-linecap="round"/>
-            <path id="exArm" d="M418 206Q420 290 440 300" stroke="#0E7480" stroke-width="24" stroke-linecap="round" fill="none"/>
-            <g id="exForceps">
-              <g id="exSceneTooth" opacity="0"><path d="M60 20C35 20 20 40 22 70c2 30 16 50 22 80 6 30 10 55 24 55s16-30 24-55c4-12 12-12 16 0 8 25 10 55 24 55s18-25 24-55c6-30 20-50 22-80 2-30-13-50-38-50-18 0-28 10-40 10S78 20 60 20Z" transform="translate(-42 -14) scale(.13)" fill="#fff" stroke="#C3DCE9" stroke-width="12"/></g>
-              <path d="M0 0L-26 -3M0 0L-26 3" stroke="#A9BCC2" stroke-width="4" stroke-linecap="round"/>
-              <path d="M0 0L46 -8M0 0L46 8" stroke="#8FA6AE" stroke-width="5" stroke-linecap="round"/>
-              <circle r="3.2" fill="#6E848C"/>
-            </g>
-            <circle id="exHand" cx="440" cy="300" r="12" fill="#9ED8EA"/>
-          </g>
-
-          <!-- Primer plano de la boca -->
-          <g id="exClose" opacity="0">
-            <rect width="800" height="600" fill="#F4D9D6"/>
-            <ellipse cx="400" cy="300" rx="330" ry="230" fill="url(#exCav)"/>
-            <path d="M80 250Q400 20 720 250Q400 120 80 250Z" fill="#E8959A"/>
-            <g fill="#FBFBF7" stroke="#E6E1D6" stroke-width="3">
-              <rect x="170" y="200" width="58" height="48" rx="16"/><rect x="250" y="186" width="58" height="48" rx="16"/>
-              <rect x="330" y="178" width="58" height="48" rx="16"/><rect x="412" y="178" width="58" height="48" rx="16"/>
-              <rect x="492" y="186" width="58" height="48" rx="16"/><rect x="572" y="200" width="58" height="48" rx="16"/>
-            </g>
-            <g id="exToothMove"><g id="exTooth"><path d="M60 20C35 20 20 40 22 70c2 30 16 50 22 80 6 30 10 55 24 55s16-30 24-55c4-12 12-12 16 0 8 25 10 55 24 55s18-25 24-55c6-30 20-50 22-80 2-30-13-50-38-50-18 0-28 10-40 10S78 20 60 20Z" transform="translate(238 382) scale(.42)" fill="#FBFBF7" stroke="#D2DCDF" stroke-width="7"/></g></g>
-            <g clip-path="url(#exMouthClip)">
-              <path d="M70 400Q400 470 730 400L730 600L70 600Z" fill="#E8959A"/>
-              <path d="M70 400Q400 470 730 400" stroke="#F2AEB2" stroke-width="6" fill="none"/>
-            </g>
-            <ellipse id="exGap" cx="280" cy="433" rx="26" ry="9" fill="#C46E76" opacity="0"/>
-            <g fill="#FBFBF7" stroke="#E6E1D6" stroke-width="3">
-              <rect x="168" y="372" width="60" height="52" rx="16"/><rect x="330" y="386" width="60" height="50" rx="16"/>
-              <rect x="412" y="386" width="60" height="50" rx="16"/><rect x="494" y="380" width="60" height="50" rx="16"/>
-              <rect x="574" y="370" width="60" height="50" rx="16"/>
-            </g>
-            <g id="exSpark" fill="#FFF6C9" opacity="0">
-              <path d="M228 330l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/><path d="M330 318l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/><path d="M282 300l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>
-            </g>
-            <g id="exCFWrap"><g id="exCF">
-              <path d="M-8 -80L-34 -380M8 -80L34 -380" stroke="#8FA6AE" stroke-width="15" stroke-linecap="round"/>
-              <path id="exJawL" d="M-8 -80Q-44 -40 -36 10" stroke="#A9BCC2" stroke-width="13" stroke-linecap="round" fill="none"/>
-              <path id="exJawR" d="M8 -80Q44 -40 36 10" stroke="#A9BCC2" stroke-width="13" stroke-linecap="round" fill="none"/>
-              <circle cy="-80" r="10" fill="#6E848C"/>
-            </g></g>
-            <g id="exLabel" opacity="0"><rect x="330" y="300" width="118" height="34" rx="17" fill="#0E7480"/><text x="389" y="323" text-anchor="middle" fill="#fff" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="700">Pieza 36</text></g>
-            <ellipse cx="400" cy="300" rx="330" ry="230" fill="none" stroke="#D98C86" stroke-width="70"/>
-          </g>
-        </svg>
-      <div class="ex-card" id="exCard" aria-hidden="true">
-        <div class="row"><span class="av" style="background:#2E62F0">CP</span><div><b>Carlos Pérez</b><small>Extracción · pieza 36</small></div><span class="tag t-teal">Completado ✓</span></div>
-        <ul>
-          <li><svg><use href="#i-check"/></svg>Historial actualizado</li>
-          <li><svg><use href="#i-check"/></svg>Nota clínica guardada</li>
-          <li><svg><use href="#i-cal"/></svg>Control en 7 días, agendado</li>
-        </ul>
-      </div>
-    </div>
-  </div>
 </section>
 
 <!-- ============ STORY ============ -->
@@ -1370,11 +1220,13 @@ $$("[data-plan]").forEach(function(a){a.addEventListener("click",function(){$("#
    devuelve las tarifas vigentes. Sin API (vista previa): se usan las tarifas
    actuales de abajo y la zona horaria del navegador como pista del país.   */
 var PRICING_FALLBACK=(function(){
-  var usd=[{plan_id:"basico",monthly_price_minor:3000,available:true},{plan_id:"intermedio",monthly_price_minor:4500,available:true},{plan_id:"enterprise",monthly_price_minor:6500,available:true}];
-  var mk=function(cc,name,cur,sym,sellable){return {country_code:cc,name:name,currency:cur,currency_symbol:sym,sellable:sellable}};
-  var markets=[mk("DO","República Dominicana","DOP","RD$",false),mk("US","Estados Unidos","USD","US$",true),mk("PR","Puerto Rico","USD","US$",true),
-               mk("MX","México","MXN","$",false),mk("CO","Colombia","COP","$",false),mk("ZZ","Otros países","USD","US$",true)];
-  return {markets:markets,prices:{US:usd,PR:usd,ZZ:usd}};
+  // Tarifas aprobadas (mismas que la migración 003 del API). Montos en centavos.
+  var p=function(a,b,c){return [{plan_id:"basico",monthly_price_minor:a,available:true},{plan_id:"intermedio",monthly_price_minor:b,available:true},{plan_id:"enterprise",monthly_price_minor:c,available:true}]};
+  var mk=function(cc,name,cur,sym){return {country_code:cc,name:name,currency:cur,currency_symbol:sym,sellable:true}};
+  var markets=[mk("DO","República Dominicana","DOP","RD$"),mk("US","Estados Unidos","USD","US$"),mk("PR","Puerto Rico","USD","US$"),
+               mk("MX","México","MXN","$"),mk("CO","Colombia","COP","$"),mk("ZZ","Otros países","USD","US$")];
+  return {markets:markets,prices:{DO:p(149000,249000,399000),US:p(4900,7900,11900),PR:p(3900,5900,8900),
+                                  MX:p(49900,84900,129900),CO:p(7990000,13990000,21990000),ZZ:p(3000,4500,6500)}};
 })();
 var TZ_COUNTRY={"America/Santo_Domingo":"DO","America/Puerto_Rico":"PR","America/Mexico_City":"MX","America/Monterrey":"MX","America/Merida":"MX","America/Tijuana":"MX","America/Cancun":"MX","America/Bogota":"CO",
   "America/New_York":"US","America/Chicago":"US","America/Denver":"US","America/Los_Angeles":"US","America/Phoenix":"US","America/Detroit":"US","America/Anchorage":"US","Pacific/Honolulu":"US"};
@@ -1383,7 +1235,8 @@ var FLAGGED={DO:1,US:1,PR:1,MX:1,CO:1};
 var PICK_KEY="odonta.pais", pricingState=null, pricingReq=0;
 function getPick(){try{return sessionStorage.getItem(PICK_KEY)}catch(e){return null}}
 function setPick(v){try{sessionStorage.setItem(PICK_KEY,v)}catch(e){}}
-function money(minor){var v=minor/100;return v.toLocaleString("es-419",{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2})}
+var CUR_LOCALE={COP:"es-CO",DOP:"es-DO",MXN:"es-MX",USD:"en-US"};
+function money(minor,cur){var v=minor/100;return v.toLocaleString(CUR_LOCALE[cur]||"es-419",{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2})}
 function offlinePricing(country){
   var tz=""; try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
   var detected=TZ_COUNTRY[tz]||null, wanted=country||detected, m=null, fb=PRICING_FALLBACK;
@@ -1404,7 +1257,8 @@ function renderPricing(d){
     box.classList.add("swap");
     setTimeout(function(){
       box.dataset.minor=p.available?p.monthly_price_minor:""; box.dataset.sym=sym;
-      box.querySelector("b").textContent=p.available?sym+money(p.monthly_price_minor):"Consultar";
+      box.dataset.cur=m.currency;
+      box.querySelector("b").textContent=p.available?sym+money(p.monthly_price_minor,m.currency):"Consultar";
       box.querySelector("span").textContent=p.available?(sym==="$"?" "+m.currency+"/mes":"/mes"):"";
       box.classList.remove("swap");
     },RM?0:160);
@@ -1417,7 +1271,7 @@ function renderPricing(d){
   }else{
     note.textContent="Precios en "+(CUR_NAME[m.currency]||m.currency)+", facturados mensualmente. Confirmas tu país de facturación al contratar.";
   }
-  if(min!==null) $("#heroFrom").textContent="Software en español para consultorios odontológicos. Desde "+sym+money(min)+(sym==="$"?" "+m.currency:"")+" al mes.";
+  if(min!==null) $("#heroFrom").textContent="Software en español para consultorios odontológicos. Desde "+sym+money(min,m.currency)+(sym==="$"?" "+m.currency:"")+" al mes.";
 }
 function loadPricing(country){
   var n=++pricingReq;
@@ -1609,70 +1463,8 @@ var PLAN_IDS={"Básico":"basico","Intermedio":"intermedio","Enterprise":"enterpr
 })();
 
 /* ── Animación ─────────────────────────────────────────── */
-/* Extracción: sin animación, se muestra la escena final y el último texto */
-function extractStatic(){
-  var ex=$("#en-consulta"); if(!ex) return; ex.classList.add("static");
-  $$(".ex-cap").forEach(function(c,k){c.classList.toggle("is-on",k===2)});
-  $$(".ex-dots i").forEach(function(d,k){d.classList.toggle("on",k===2)});
-  var f=$("#exForceps"); if(f) f.setAttribute("transform","translate(392 158) rotate(-30)");
-  var arm=$("#exArm"), hand=$("#exHand"); if(arm){arm.setAttribute("d","M418 206Q380 190 392 158"); hand.setAttribute("cx",392); hand.setAttribute("cy",158);}
-  var st=$("#exSceneTooth"); if(st) st.setAttribute("opacity","1");
-}
-if(!window.gsap||!window.ScrollTrigger||RM){ extractStatic(); }
 if(!window.gsap||!window.ScrollTrigger){ return; }
 gsap.registerPlugin(ScrollTrigger);
-
-/* Extracción con scroll */
-if(!RM)(function(){
-  var ex=$("#en-consulta"); if(!ex) return;
-  var caps=$$(".ex-cap"), dots=$$(".ex-dots i"), arm=$("#exArm"), hand=$("#exHand"), fc=$("#exForceps");
-  var H={x:440,y:300,a:32};                          // mano del odontólogo y ángulo de la pinza
-  function draw(){
-    var sx=418, sy=206, ex_=(sx+H.x)/2+(H.y<sy?-24:8), ey=(sy+H.y)/2+(H.y<sy?-6:46);
-    arm.setAttribute("d","M"+sx+" "+sy+"Q"+ex_.toFixed(1)+" "+ey.toFixed(1)+" "+H.x.toFixed(1)+" "+H.y.toFixed(1));
-    hand.setAttribute("cx",H.x.toFixed(1)); hand.setAttribute("cy",H.y.toFixed(1));
-    fc.setAttribute("transform","translate("+H.x.toFixed(1)+" "+H.y.toFixed(1)+") rotate("+H.a.toFixed(1)+")");
-  }
-  var step=-1;
-  function setStep(k){ if(k===step) return; step=k;
-    caps.forEach(function(c,j){c.classList.toggle("is-on",j===k)}); dots.forEach(function(d,j){d.classList.toggle("on",j===k)}); }
-  gsap.set("#exCF",{x:700,y:-120,rotation:-28,svgOrigin:"0 0"});
-  gsap.set("#exJawL",{rotation:-9,svgOrigin:"-8 -80"}); gsap.set("#exJawR",{rotation:9,svgOrigin:"8 -80"});
-  gsap.set("#exCard",{autoAlpha:0,y:16}); gsap.set("#exMouthOpen",{opacity:1}); gsap.set("#exSmile",{opacity:0});
-  gsap.set("#exLight",{opacity:0});
-  var tl=gsap.timeline({defaults:{ease:"none"},onUpdate:draw,scrollTrigger:{trigger:ex,start:"top top",end:"bottom bottom",scrub:.6,
-    onUpdate:function(self){var p=self.progress; setStep(p<.3?0:p<.74?1:2)}}});
-  tl.to("#exLight",{opacity:1,duration:.8},0)
-    .fromTo("#exScene",{scale:.96,svgOrigin:"276 296"},{scale:1,svgOrigin:"276 296",duration:1},0)
-    .fromTo(H,{x:440,y:300,a:32},{x:300,y:292,a:-8,duration:1.4,ease:"power1.inOut"},1)
-    .to("#exEyeOpen",{opacity:0,duration:.2},2).to("#exEyeClosed",{opacity:1,duration:.2},2)
-    // La cámara se acerca a la boca
-    .to("#exScene",{scale:2.6,svgOrigin:"276 296",duration:1,ease:"power2.in"},2.5)
-    .to("#exScene",{opacity:0,duration:.4},3.1)
-    .fromTo("#exClose",{opacity:0,scale:.86,svgOrigin:"400 300"},{opacity:1,scale:1,svgOrigin:"400 300",duration:.8,ease:"power2.out"},3.0)
-    .to("#exLabel",{opacity:1,duration:.3},3.8)
-    // La pinza entra, toma la muela, la mueve y la saca
-    .to("#exCF",{x:280,y:400,duration:1,ease:"power2.out"},3.8)
-    .to("#exLabel",{opacity:0,duration:.3},4.6)
-    .to("#exJawL",{rotation:0,svgOrigin:"-8 -80",duration:.4},4.8).to("#exJawR",{rotation:0,svgOrigin:"8 -80",duration:.4},4.8)
-    .to("#exToothMove,#exCFWrap",{keyframes:[{rotation:-5},{rotation:5},{rotation:-4},{rotation:0}],svgOrigin:"280 440",duration:1},5.2)
-    .to("#exToothMove,#exCFWrap",{y:-210,duration:1,ease:"power2.out"},6.2)
-    .to("#exGap",{opacity:1,duration:.4},6.3)
-    .fromTo("#exSpark",{opacity:0,scale:.4,svgOrigin:"282 330"},{opacity:1,scale:1,svgOrigin:"282 330",duration:.4},6.8)
-    // La cámara se aleja: la muela sale en la pinza y el paciente sonríe
-    .to("#exClose",{opacity:0,scale:1.08,svgOrigin:"400 300",duration:.6},7.2)
-    .to("#exScene",{opacity:1,duration:.3},7.2)
-    .to("#exScene",{scale:1,svgOrigin:"276 296",duration:.8,ease:"power2.out"},7.2)
-    .to(H,{x:392,y:158,a:-30,duration:.8,ease:"power1.inOut"},7.3)
-    .to("#exSceneTooth",{opacity:1,duration:.2},7.3)
-    .to("#exEyeClosed",{opacity:0,duration:.2},7.8).to("#exEyeOpen",{opacity:1,duration:.2},7.8)
-    .to("#exMouthOpen",{opacity:0,duration:.2},7.8).to("#exSmile",{opacity:1,duration:.2},7.8)
-    // Odonta registra el procedimiento
-    .to("#exCard",{autoAlpha:1,y:0,duration:.6,ease:"power2.out"},8.2)
-    .from("#exCard li",{opacity:0,x:10,stagger:.2,duration:.3},8.5)
-    .to({},{duration:.8},9.2);
-  draw();
-})();
 
 /* hero */
 (function(){ // separa el titular en palabras para animarlas; el texto sigue siendo el mismo
@@ -1727,8 +1519,8 @@ if(!RM){
     $$("[data-price]").forEach(function(box,k){
       var minor=+box.dataset.minor, sym=box.dataset.sym||"", b=box.querySelector("b"); if(!minor) return;
       var o={v:0};
-      gsap.to(o,{v:minor,duration:1.2,delay:.2+k*.12,ease:"power2.out",onUpdate:function(){b.textContent=sym+money(Math.round(o.v/100)*100)},
-                  onComplete:function(){b.textContent=sym+money(minor)}});
+      gsap.to(o,{v:minor,duration:1.2,delay:.2+k*.12,ease:"power2.out",onUpdate:function(){b.textContent=sym+money(Math.round(o.v/100)*100,box.dataset.cur)},
+                  onComplete:function(){b.textContent=sym+money(minor,box.dataset.cur)}});
     });
   }});
 }
